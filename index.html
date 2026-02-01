@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Leonie</title>
+    <style>
+        body { 
+            background-color: #fce4ec; 
+            font-family: 'Arial', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden; 
+        }
+        .container { 
+            text-align: center; 
+            background: white; 
+            padding: 2.5rem; 
+            border-radius: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            width: 380px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        img { 
+            width: 200px; 
+            height: auto;
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+        }
+        h1 { color: #444; font-size: 1.6rem; margin-bottom: 40px; }
+        
+        .buttons-wrapper { 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 60px;
+            position: relative;
+        }
+
+        button { 
+            padding: 12px 35px; 
+            font-size: 1.1rem; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+
+        #yes-btn { 
+            background-color: #ff4081; 
+            color: white; 
+            z-index: 10;
+        }
+
+        #no-btn { 
+            background-color: #f0f0f0; 
+            color: #888; 
+            position: absolute;
+            left: 210px; /* Starts next to the Yes button, not on top */
+            z-index: 20;
+            transition: 0.1s ease-out;
+        }
+
+        .hidden { display: none; }
+        .success-text { color: #ff4081; font-size: 2.2rem; font-weight: bold; margin: 15px 0; }
+        #no-hint { font-size: 0.8rem; color: #ccc; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="question-section">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdmdnZWxhbW9oZHh1dm1iNm53N3FxeDFhY2M4b21rOGttbzFzcmZrZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XYEEvoX0Ub69ZgN9ai/giphy.gif" alt="Bear Asking">
+            <h1>Leonie, will you be my Valentine?</h1>
+            <div class="buttons-wrapper">
+                <button id="yes-btn">Yes</button>
+                <button id="no-btn">No</button>
+            </div>
+            <p id="no-hint">"No" seems a bit shy 😉</p>
+        </div>
+
+        <div id="success-section" class="hidden">
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3Zyd2x3cndnejE2dnlkdmxzY3gyZnQwYWZoeXYxMm1oc2xucXdyNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif" alt="Happy Bears">
+            <div class="success-text">jupppiiieee! 🌸✨</div>
+            <p>I knew it! See you soon! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const questionSection = document.getElementById('question-section');
+        const successSection = document.getElementById('success-section');
+
+        // Logic to make the button jump away
+        const teleport = () => {
+            // Keep the button within the browser window limits
+            const padding = 100;
+            const newX = Math.random() * (window.innerWidth - padding * 2) + padding;
+            const newY = Math.random() * (window.innerHeight - padding * 2) + padding;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        };
+
+        noBtn.addEventListener('mouseover', teleport);
+        noBtn.addEventListener('click', teleport);
+
+        yesBtn.addEventListener('click', () => {
+            questionSection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+            createFlowers();
+        });
+
+        function createFlowers() {
+            for(let i = 0; i < 30; i++) {
+                const flower = document.createElement('div');
+                flower.innerHTML = "🌸";
+                flower.style.position = "fixed";
+                flower.style.left = Math.random() * 100 + "vw";
+                flower.style.top = Math.random() * 100 + "vh";
+                flower.style.fontSize = "25px";
+                flower.style.zIndex = "100";
+                document.body.appendChild(flower);
+                
+                // Simple fade out
+                setTimeout(() => flower.remove(), 9000);
+            }
+        }
+    </script>
+</body>
+</html>
